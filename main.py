@@ -5,9 +5,106 @@
 
 # ---------- Placeholder functions (each owner replaces theirs) ----------
 
-def manage_orders():
+PRODUCTS = ["chocolate chip", "sugar", "brownies", "muffins", "cake"]
+
+def get_customer():
+    while True:
+        name = input("Customer name: ").strip()
+        if name != "":
+            return name
+        print("Name can't be blank")
+
+def get_product():
+    while True:
+        product = input("Product: ").strip().lower()
+        if product in PRODUCTS:
+            return product
+        print("Unknown product. Choose from:", ", ".join(PRODUCTS))
+
+def get_quantity():
+    while True:
+        text = input("Quantity (batches): ").strip()
+        try:
+            quantity = int(text)
+            if quantity > 0:
+                return quantity
+            print("Quantity must be more than 0.")
+        except ValueError:
+            print("Please enter a whole number")
+
+def get_due_date():
+    while True:
+        date = input("Due date (YYYY-MM-DD): ").strip()
+        parts = date.split("-")
+        if len(parts) == 3 and parts[0].isdigit() and parts[1].isdigit() and parts[2].isdigit():
+            if len(parts[0]) == 4 and len(parts[1]) == 2 and len(parts[2]) == 2:
+                month = int(parts[1])
+                day = int(parts[2])
+                if 1 <= month <= 12 and 1 <= day <= 31:
+                    return date
+
+        print("Use YYYY-MM-DD")
+
+def next_order_id(orders):
+    #Find highest ID so far and add 1
+    highest = 0
+    for order in orders:
+        if order["id"] > highest:
+            highest = order["id"]
+    return highest + 1
+
+def add_order(orders):
+    print()
+    print("------ Add Order ------")
+    customer = get_customer()
+    product = get_product()
+    quantity = get_quantity()
+    due = get_due_date()
+    order = {"id": next_order_id(orders), "customer": customer, "product": product, "quantity": quantity, "due": due, "status": "pending"}
+    orders.append(order)
+    print(f"Order #{order['id']} added for {customer}.")
+
+def view_order(orders):
+    print("View order: coming soon!")
+
+def search_order(orders):
+    print("Search order: coming soon!")
+
+def update_order(orders):
+    print("Update: coming soon!")
+
+def cancel_order(orders):
+    print("Cancel: coming soon!")
+
+
+def manage_orders(orders):
     #Alec: add, view, search, update, cancel orders
-    print("Orders: coming soon!")
+    while True:
+        print()
+        print("------ Orders ------")
+        print("1. Add order")
+        print("2. View orders")
+        print("3. Search by customer")
+        print("4. Update order")
+        print("5. Cancel order")
+        print("6. Back to main menu")
+        choice = input("Pick a number 1-6: ").strip()
+        
+        if choice == "1":
+            add_order(orders)
+        elif choice == "2":
+            view_order(orders)
+        elif choice == "3":
+            search_order(orders)
+        elif choice == "4":
+            update_order(orders)
+        elif choice == "5":
+            cancel_order(orders)
+        elif choice == "6":
+            return
+        else:
+            print("Please pick 1-6")
+
 
 def mark_order_baked():
     #Isaac: mark an order baked and subtract its ingredients
@@ -64,13 +161,15 @@ def get_menu_choice():
 
 
 def main():
+    orders = []
+
     running = True
     while running:
         show_menu()
         choice = get_menu_choice()
 
         if choice == 1:
-            manage_orders()
+            manage_orders(orders)
         elif choice == 2:
             mark_order_baked()
         elif choice == 3:

@@ -16,3 +16,18 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 8 | Boundary | Main Menu | `1` | "Orders: coming soon!" then "Press Enter to go back to the menu..." | "Orders: coming soon!" then "Press Enter to go back to the menu..." | Pass |
 | 9 | Boundary | Main Menu | `7` | "Saving: coming soon!" then "Goodbye!"; app closes, no pause | "Saving: coming soon!" then "Goodbye!"; app closes, no pause | Pass |
 | 10 | Boundary | Main Menu | `8` | "Please pick 1-7"; menu shows again | "Please pick 1-7"; menu shows again | Pass |
+| 11 | Normal | Orders Menu | `6` | Back to the main menu | "Press Enter to go back to the menu..." then the main menu shows | Pass |
+| 12 | Invalid | Orders Menu | `abc` | "Please pick 1-6"; Orders menu shows again | "Please pick 1-6"; Orders menu shows again | Pass |
+| 13 | Boundary | Orders Menu | `7` | "Please pick 1-6"; Orders menu shows again | "Please pick 1-6"; Orders menu shows again | Pass |
+| 14 | Normal | Add Order | Sam, chocolate chip, 2, 2026-12-12 | "Order #1 added for Sam." | "Order #1 added for Sam." | Pass |
+| 15 | Normal | Add Order | Lee, brownies, 1, 2026-12-10 | "Order #2 added for Lee." | "Order #2 added for Lee." | Pass |
+| 16 | Normal | Add Order | Product: "Chocolate Chip" | Accepted as chocolate chip | Accepted as chocolate chip | Pass |
+| 17 | Invalid | Add Order | Blank name (just Enter) | "Name can't be blank"; asks again | "Name can't be blank"; asks again | Pass |
+| 18 | Invalid | Add Order | Product: `CC` | "Unknown product. Choose from: chocolate chip, sugar, brownies, muffins, cake"; asks again | "Unknown product. Choose from: chocolate chip, sugar, brownies, muffins, cake"; asks again | Pass |
+| 19 | Invalid | Add Order | Quantity: `two` | "Please enter a whole number"; asks again | "Please enter a whole number"; asks again | Pass |
+| 20 | Invalid | Add Order | Quantity: `-3` | "Quantity must be more than 0."; asks again | "Quantity must be more than 0."; asks again | Pass |
+| 21 | Boundary | Add Order | Quantity: 0 | "Quantity must be more than 0."; asks again | "Quantity must be more than 0."; asks again | Pass || 22 | Boundary | Add Order | Quantity: `1` | Accepted; asks for due date | Accepted; asks for due date | Pass |
+| 23 | Invalid | Add Order | Due date: `12/5` | "Use YYYY-MM-DD"; asks again | "Use YYYY-MM-DD"; asks again | Pass |
+| 24 | Invalid | Add Order | Due date: `2026-13-01` | "Use YYYY-MM-DD"; asks again | "Use YYYY-MM-DD"; asks again | Pass |
+| 25 | Boundary | Add Order | Due date: `2026-12-31` | Accepted | Accepted | Pass |
+| 26 | Boundary | Add Order | Due date: `2026-12-32` | "Use YYYY-MM-DD"; asks again | "Use YYYY-MM-DD"; asks again | Pass |
