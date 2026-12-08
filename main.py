@@ -64,8 +64,20 @@ def add_order(orders):
     orders.append(order)
     print(f"Order #{order['id']} added for {customer}.")
 
+def order_due(order):
+    #Used by sorted() to sort orders by due date
+    return order["due"]
+
 def view_order(orders):
-    print("View order: coming soon!")
+    print()
+    print("------ All Orders ------")
+    if len(orders) == 0:
+        print("No orders yet.")
+        return
+    print(f"{'ID':<4}{'Customer':<15}{'Product':<16}{'QTY':<5}{'Due':<12}{'Status':<10}")
+    print("-" *62)
+    for order in sorted(orders, key=order_due):
+        print(f"{order['id']:<4}{order['customer']:<15}{order['product']:<16}{order['quantity']:<5}{order['due']:<12}{order['status']:<10}")
 
 def search_order(orders):
     print("Search order: coming soon!")

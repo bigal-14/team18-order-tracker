@@ -31,3 +31,9 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 24 | Invalid | Add Order | Due date: `2026-13-01` | "Use YYYY-MM-DD"; asks again | "Use YYYY-MM-DD"; asks again | Pass |
 | 25 | Boundary | Add Order | Due date: `2026-12-31` | Accepted | Accepted | Pass |
 | 26 | Boundary | Add Order | Due date: `2026-12-32` | "Use YYYY-MM-DD"; asks again | "Use YYYY-MM-DD"; asks again | Pass |
+| 27 | Empty data | View Orders | No orders; pick 1 (Orders), then 2 (View) | "No orders yet." | "No orders yet." | Pass |
+| 28 | Normal | View Orders | Add Sam, chocolate chip, 2, 2026-12-12, then view | Table with headers; Sam's order shows with status "pending" | Table with headers; Sam's order shows with status "pending" | Pass |
+| 29 | Normal | View Orders | Add Lee, brownies, 1, 2026-12-10, then view | Both orders show; Lee (12-10) is listed before Sam (12-12) | Both orders show; Lee (12-10) is listed before Sam (12-12) | Pass |
+| 30 | Boundary | View Orders | Add Max, sugar, 3, 2026-12-10 (same date as Lee), then view | All 3 orders show; Lee and Max both appear before Sam | All 3 orders show; Lee and Max both appear before Sam | Pass |
+| 31 | Normal | View Orders | Look at the table | Columns line up, even with "chocolate chip" | Columns line up, even with "chocolate chip" | Pass |
+| 32 | Normal | View Orders | After viewing | Orders menu shows again | Orders menu shows again | Pass |
