@@ -68,19 +68,40 @@ def order_due(order):
     #Used by sorted() to sort orders by due date
     return order["due"]
 
+def print_order_table(order_list):
+    print(f"{'ID':<4}{'Customer':<15}{'Product':<16}{'QTY':<5}{'Due':<12}{'Status':<10}")
+    print("-" *62)
+    for order in sorted(order_list, key=order_due):
+        print(f"{order['id']:<4}{order['customer']:<15}{order['product']:<16}{order['quantity']:<5}{order['due']:<12}{order['status']:<10}")
+
 def view_order(orders):
     print()
     print("------ All Orders ------")
     if len(orders) == 0:
         print("No orders yet.")
         return
-    print(f"{'ID':<4}{'Customer':<15}{'Product':<16}{'QTY':<5}{'Due':<12}{'Status':<10}")
-    print("-" *62)
-    for order in sorted(orders, key=order_due):
-        print(f"{order['id']:<4}{order['customer']:<15}{order['product']:<16}{order['quantity']:<5}{order['due']:<12}{order['status']:<10}")
+    print_order_table(orders)
+
 
 def search_order(orders):
-    print("Search order: coming soon!")
+    print()
+    print("------ Search Orders ------")
+    if len(orders) == 0:
+        print("No orders yet.")
+        return
+    name = input("Customer name to search: ").strip().lower()
+    while name == "":
+        print("Name can't be blank")
+        name = input("Customer name to search: ").strip().lower()
+    matches = []
+    for order in orders:
+        if name in order["customer"].lower():
+            matches.append(order)
+    if len(matches) == 0:
+        print(f"No orders found for '{name}'.")
+    else:
+        print_order_table(matches)
+
 
 def update_order(orders):
     print("Update: coming soon!")

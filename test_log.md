@@ -37,3 +37,10 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 30 | Boundary | View Orders | Add Max, sugar, 3, 2026-12-10 (same date as Lee), then view | All 3 orders show; Lee and Max both appear before Sam | All 3 orders show; Lee and Max both appear before Sam | Pass |
 | 31 | Normal | View Orders | Look at the table | Columns line up, even with "chocolate chip" | Columns line up, even with "chocolate chip" | Pass |
 | 32 | Normal | View Orders | After viewing | Orders menu shows again | Orders menu shows again | Pass |
+| 33 | Empty data | Search | No orders; pick Search | "No orders yet." | "No orders yet." | Pass |
+| 34 | Normal | Search | Add 2 orders for Sam; search: sam | Both Sam orders show; muffins (12-09) before chocolate chip (12-12) | Both Sam orders show; muffins (12-09) before chocolate chip (12-12) | Pass |
+| 35 | Normal | Search | Search: SAM | Both Sam orders show; muffins (12-09) before chocolate chip (12-12) | Both Sam orders show; muffins (12-09) before chocolate chip (12-12) | Pass |
+| 36 | Normal | Search | Order for Lee exists; search: le | Lee's order shows (part of a name works) | Lee's order shows | Pass |
+| 37 | Invalid | Search | Search: just press Enter | "Name can't be blank"; asks again | "Name can't be blank"; asks again | Pass |
+| 38 | Normal | Search | Search: Bob (no Bob orders) | "No orders found for 'bob'." | "No orders found for 'bob'." | Pass |
+| 39 | Retest | View Orders | View orders after moving the table into print_order_table | All 3 orders in a table, sorted by due date | All 3 orders in a table, sorted by due date | Pass |
