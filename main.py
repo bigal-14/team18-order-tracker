@@ -102,9 +102,55 @@ def search_order(orders):
     else:
         print_order_table(matches)
 
+def pick_order(orders):
+    #asks for an order id and return that order, or none if not found
+    text = input("Order ID: ").strip
+    try:
+        order_id = int(text)
+    except ValueError:
+        print("Please enter a number.")
+        return None
+    for order in orders:
+        if order["id"] == order_id:
+            return order
+    print(f"No order with ID {order_id}.")
+    return None
 
 def update_order(orders):
-    print("Update: coming soon!")
+    print()
+    print("------ Update Order ------")
+    if len(orders) == 0:
+        print("No orders yet.")
+        return
+    print_order_table(orders)
+    order = pick_order(orders)
+    if order is None:
+        return
+    print()
+    print("1. Change quantity")
+    print("2. Change due date")
+    print("3. Mark as picked up")
+    print("4. Back")
+    choice = input("Pick a number 1-4: ").strip()
+
+    if choice == "1" or choice == "2":
+        if order["status"] != "pending":
+            print("Only pending orders can be changed.")
+        elif choice == "1":
+            order["quantity"] = get_quantity()
+            print(f"Order #{order['id']} quantity updated.")
+        else: order["due"] = get_due_date()
+        print(f"Order # {order['id']} due date updated.")
+    elif choice == "3":
+        if order["status"] == "baked":
+            order["status"] = "picked up"
+            print(f"order #{order['id']} marked as picked up.")
+        else:
+            print("Only baked orders can be picked up.")
+    elif choice == "4":
+        return
+    else:
+        print("Please pick 1-4")
 
 def cancel_order(orders):
     print("Cancel: coming soon!")
