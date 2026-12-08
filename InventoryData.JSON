@@ -1,0 +1,16 @@
+{
+  "flour": {"quantity": 0, "unit": "g"},
+  "butter": {"quantity": 0, "unit": "g"},
+  "brown sugar": {"quantity": 0, "unit": "g"},
+  "white sugar": {"quantity": 0, "unit": "g"},
+  "eggs": {"quantity": 0, "unit": "each"},
+  "vanilla extract": {"quantity": 0, "unit": "tsp"},
+  "baking soda": {"quantity": 0, "unit": "tsp"},
+  "baking powder": {"quantity": 0, "unit": "tsp"},
+  "salt": {"quantity": 0, "unit": "tsp"},
+  "chocolate chips": {"quantity": 0, "unit": "g"},
+  "dark chocolate": {"quantity": 0, "unit": "g"},
+  "cocoa powder": {"quantity": 0, "unit": "g"},
+  "milk": {"quantity": 0, "unit": "ml"},
+  "vegetable oil": {"quantity": 0, "unit": "ml"}
+}

@@ -1,0 +1,52 @@
+{
+  "chocolate chip": {
+    "flour": {"quantity": 280, "unit": "g"},
+    "butter": {"quantity": 225, "unit": "g"},
+    "brown sugar": {"quantity": 150, "unit": "g"},
+    "white sugar": {"quantity": 100, "unit": "g"},
+    "eggs": {"quantity": 2, "unit": "each"},
+    "vanilla extract": {"quantity": 2, "unit": "tsp"},
+    "baking soda": {"quantity": 1, "unit": "tsp"},
+    "salt": {"quantity": 1, "unit": "tsp"},
+    "chocolate chips": {"quantity": 300, "unit": "g"}
+  },
+  "sugar": {
+    "flour": {"quantity": 300, "unit": "g"},
+    "butter": {"quantity": 225, "unit": "g"},
+    "white sugar": {"quantity": 200, "unit": "g"},
+    "eggs": {"quantity": 1, "unit": "each"},
+    "vanilla extract": {"quantity": 2, "unit": "tsp"},
+    "baking powder": {"quantity": 1, "unit": "tsp"},
+    "salt": {"quantity": 0.5, "unit": "tsp"}
+  },
+  "brownies": {
+    "butter": {"quantity": 115, "unit": "g"},
+    "dark chocolate": {"quantity": 170, "unit": "g"},
+    "white sugar": {"quantity": 200, "unit": "g"},
+    "eggs": {"quantity": 3, "unit": "each"},
+    "vanilla extract": {"quantity": 1, "unit": "tsp"},
+    "flour": {"quantity": 100, "unit": "g"},
+    "cocoa powder": {"quantity": 30, "unit": "g"},
+    "salt": {"quantity": 0.5, "unit": "tsp"}
+  },
+  "muffins": {
+    "flour": {"quantity": 250, "unit": "g"},
+    "white sugar": {"quantity": 100, "unit": "g"},
+    "eggs": {"quantity": 2, "unit": "each"},
+    "milk": {"quantity": 240, "unit": "ml"},
+    "vegetable oil": {"quantity": 80, "unit": "ml"},
+    "baking powder": {"quantity": 2, "unit": "tsp"},
+    "vanilla extract": {"quantity": 1, "unit": "tsp"},
+    "salt": {"quantity": 0.5, "unit": "tsp"}
+  },
+  "cake": {
+    "flour": {"quantity": 250, "unit": "g"},
+    "white sugar": {"quantity": 200, "unit": "g"},
+    "butter": {"quantity": 115, "unit": "g"},
+    "eggs": {"quantity": 3, "unit": "each"},
+    "milk": {"quantity": 240, "unit": "ml"},
+    "baking powder": {"quantity": 2.5, "unit": "tsp"},
+    "vanilla extract": {"quantity": 2, "unit": "tsp"},
+    "salt": {"quantity": 0.5, "unit": "tsp"}
+  }
+}
