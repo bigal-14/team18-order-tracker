@@ -44,3 +44,15 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 37 | Invalid | Search | Search: just press Enter | "Name can't be blank"; asks again | "Name can't be blank"; asks again | Pass |
 | 38 | Normal | Search | Search: Bob (no Bob orders) | "No orders found for 'bob'." | "No orders found for 'bob'." | Pass |
 | 39 | Retest | View Orders | View orders after moving the table into print_order_table | All 3 orders in a table, sorted by due date | All 3 orders in a table, sorted by due date | Pass |
+| 40 | Empty data | Update Order | No orders; pick Update | "No orders yet." | "No orders yet." | Pass |
+| 41 | Normal | Update Order | ID 1, option 1, quantity 5, then View | "Order #1 quantity updated."; View shows Qty 5 | Crashed: TypeError in pick_order (missing `()` after `.strip`) | Fail |
+| 42 | Retest | Update Order | Same as #41, after fixing `.strip()` | "Order #1 quantity updated."; View shows Qty 5 | Printed "Order #1 quantity updated." and "Order # 1 due date updated." (indentation bug) | Fail |
+| 43 | Retest | Update Order | Same as #41, after fixing indentation and the extra space | "Order #1 quantity updated."; View shows Qty 5 | "Order #1 quantity updated."; View shows Qty 5 | Pass |
+| 44 | Normal | Update Order | ID 1, option 2, date 2026-12-20, then View | "Order #1 due date updated."; View shows 2026-12-20 | "Order #1 due date updated."; View shows 2026-12-20 | Pass |
+| 45 | Invalid | Update Order | ID: abc | "Please enter a number."; back to Orders menu | "Please enter a number."; back to Orders menu | Pass |
+| 46 | Invalid | Update Order | ID: 9 | "No order with ID 9."; back to Orders menu | "No order with ID 9."; back to Orders menu | Pass |
+| 47 | Boundary | Update Order | ID 1, option 1, quantity 0 | "Quantity must be more than 0."; asks again | "Quantity must be more than 0."; asks again | Pass |
+| 48 | Invalid | Update Order | ID 1, option 2, date 12/5 | "Use YYYY-MM-DD"; asks again | "Use YYYY-MM-DD"; asks again | Pass |
+| 49 | Normal | Update Order | ID 1, option 3 (order is pending) | "Only baked orders can be picked up." | "Only baked orders can be picked up." | Pass |
+| 50 | Normal | Update Order | ID 1, option 4 | Back to Orders menu, nothing changed | Back to Orders menu, nothing changed | Pass |
+| 51 | Invalid | Update Order | ID 1, option 7 | "Please pick 1-4"; back to Orders menu | "Please pick 1-4"; back to Orders menu | Pass |

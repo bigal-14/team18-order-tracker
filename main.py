@@ -104,7 +104,7 @@ def search_order(orders):
 
 def pick_order(orders):
     #asks for an order id and return that order, or none if not found
-    text = input("Order ID: ").strip
+    text = input("Order ID: ").strip()
     try:
         order_id = int(text)
     except ValueError:
@@ -139,8 +139,9 @@ def update_order(orders):
         elif choice == "1":
             order["quantity"] = get_quantity()
             print(f"Order #{order['id']} quantity updated.")
-        else: order["due"] = get_due_date()
-        print(f"Order # {order['id']} due date updated.")
+        else: 
+            order["due"] = get_due_date()
+            print(f"Order # {order['id']} due date updated.")
     elif choice == "3":
         if order["status"] == "baked":
             order["status"] = "picked up"
