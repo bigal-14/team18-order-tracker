@@ -64,3 +64,10 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 57 | Invalid | Cancel Order | ID: abc | "Please enter a number."; back to Orders menu | "Please enter a number."; back to Orders menu | Pass |
 | 58 | Invalid | Cancel Order | ID: 9 | "No order with ID 9."; back to Orders menu | "No order with ID 9."; back to Orders menu | Pass |
 | 59 | Normal | Add Order (after cancel) | Add Sam (#1) and Lee (#2), cancel #1, add a new order | New order is #3 | New order is #3 | Pass |
+| 60 | Empty data | Bake List | No orders; pick 3 | "No pending orders." | "No pending orders." | Pass |
+| 61 | Normal | Bake List | Add Sam, chocolate chip, 2, 2026-12-12; pick 3 | chocolate chip, 2 batches, 2026-12-12 | Crashed: KeyError (misplaced bracket on the totals line) | Fail |
+| 62 | Retest | Bake List | Same as #61, after fixing the bracket | chocolate chip, 2 batches, 2026-12-12 | chocolate chip, 2 batches, 2026-12-12 | Pass |
+| 63 | Normal | Bake List | Add Max, chocolate chip, 3, 2026-12-09; pick 3 | chocolate chip, 5 batches, earliest 2026-12-09 (both orders added together) | chocolate chip, 5 batches, earliest 2026-12-09 (both orders added together) | Pass |
+| 64 | Normal | Bake List | Add Lee, brownies, 1, 2026-12-10; pick 3 | chocolate chip (12-09) listed first, then brownies (12-10) | chocolate chip (12-09) listed first, then brownies (12-10) | Pass |
+| 65 | Normal | Bake List | Cancel Max's order; pick 3 | brownies (12-10) first, then chocolate chip, 2 batches, 2026-12-12 | brownies (12-10) first, then chocolate chip, 2 batches, 2026-12-12 | Pass |
+| 66 | Normal | Bake List | Update Sam's quantity to 1; pick 3 | chocolate chip now shows 1 batch | chocolate chip now shows 1 batch | Pass |

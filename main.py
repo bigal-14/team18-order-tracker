@@ -206,10 +206,35 @@ def mark_order_baked():
     #Isaac: mark an order baked and subtract its ingredients
     print("Mark as baked: coming soon!")
 
-def show_bake_list():
-    #Alec: total pending orders by product, sorted by due date
-    print("Bake list: coming soon!")
+def row_earliest(row):
+    #Used by sorted() to sort bake list rows by earliest due date
+    return row["earliest"]
 
+def show_bake_list(orders):
+    #Alec: total pending orders by product, sorted by due date
+    print()
+    print("------ Bake List ------")
+    #Add up batches for each product across all pending orders
+    totals = {}
+    for order in orders:
+        if order["status"] == "pending":
+            product = order["product"]
+            if product in totals:
+                totals[product]["batches"] += order["quantity"]
+                if order["due"] < totals[product]["earliest"]:
+                    totals[product]["earliest"] = order["due"]
+            else:
+                totals[product] = {"product": product, "batches": order["quantity"], "earliest": order["due"]}
+
+    if len(totals) == 0:
+        print("No pending orders.")
+        return
+
+    print(f"{'Product':<16}{'Batches':<9}{'Earliest Due':<12}")
+    print("-" *37)
+    for row in sorted(totals.values(), key=row_earliest):
+        print(f"{row['product']:<16}{row['batches']:<9}{row['earliest']:<12}")
+    
 def manage_inventory():
     #Isaac: add, update, remove ingredients
     print("Inventory: coming soon!")
@@ -269,7 +294,7 @@ def main():
         elif choice == 2:
             mark_order_baked()
         elif choice == 3:
-            show_bake_list()
+            show_bake_list(orders)
         elif choice == 4:
             manage_inventory()
         elif choice == 5:
