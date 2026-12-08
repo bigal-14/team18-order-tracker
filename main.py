@@ -154,8 +154,24 @@ def update_order(orders):
         print("Please pick 1-4")
 
 def cancel_order(orders):
-    print("Cancel: coming soon!")
-
+    print()
+    print("------ Cancel Order ------")
+    if len(orders) == 0:
+        print("No orders yet.")
+        return
+    print_order_table(orders)
+    order = pick_order(orders)
+    if order is None:
+        return
+    if order["status"] != "pending":
+        print("Only pending orders can be canceled")
+        return
+    confirm = input(f"Cancel order #{order['id']} for {order['customer']}? (y/n): ").strip().lower()
+    if confirm == "y":
+        orders.remove(order)
+        print(f"Order # {order['id']} canceled.")
+    else:
+        print("Nothing was canceled")
 
 def manage_orders(orders):
     #Alec: add, view, search, update, cancel orders

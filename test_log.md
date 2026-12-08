@@ -56,3 +56,11 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 49 | Normal | Update Order | ID 1, option 3 (order is pending) | "Only baked orders can be picked up." | "Only baked orders can be picked up." | Pass |
 | 50 | Normal | Update Order | ID 1, option 4 | Back to Orders menu, nothing changed | Back to Orders menu, nothing changed | Pass |
 | 51 | Invalid | Update Order | ID 1, option 7 | "Please pick 1-4"; back to Orders menu | "Please pick 1-4"; back to Orders menu | Pass |
+| 52 | Empty data | Cancel Order | No orders; pick Cancel | "No orders yet." | "Cancel: coming soon!" (file not saved yet) | Fail |
+| 53 | Retest | Cancel Order | No orders; pick Cancel, after saving | "No orders yet." | "No orders yet." | Pass |
+| 54 | Normal | Cancel Order | ID 1, answer n | "Nothing was canceled."; order #1 still in View | "Nothing was canceled."; order #1 still in View | Pass |
+| 55 | Normal | Cancel Order | ID 1, answer y, then View | "Order #1 canceled."; only Lee's order shows | "Order #1 canceled."; only Lee's order shows | Pass |
+| 56 | Normal | Cancel Order | ID 2, answer Y (capital), then View | "Order #2 canceled."; "No orders yet." in View | "Order #2 canceled."; "No orders yet." in View | Pass |
+| 57 | Invalid | Cancel Order | ID: abc | "Please enter a number."; back to Orders menu | "Please enter a number."; back to Orders menu | Pass |
+| 58 | Invalid | Cancel Order | ID: 9 | "No order with ID 9."; back to Orders menu | "No order with ID 9."; back to Orders menu | Pass |
+| 59 | Normal | Add Order (after cancel) | Add Sam (#1) and Lee (#2), cancel #1, add a new order | New order is #3 | New order is #3 | Pass |
