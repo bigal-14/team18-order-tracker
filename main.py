@@ -1,19 +1,21 @@
 #Small Business Order and Ingredient Tracker
 #Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
-# Main menu. Each option calls a function
-#Placeholder functions just print "coming soon" until the owner fills them in
+#Terminal app for tracking bakery orders, ingredients, and what to bake.
 
 # ---------- Placeholder functions (each owner replaces theirs) ----------
 
+# Temporary product list until recipes are loaded from RecipesData.JSON
 PRODUCTS = ["chocolate chip", "sugar", "brownies", "muffins", "cake"]
 
 def get_customer():
     while True:
         name = input("Customer name: ").strip()
+        #Keeps asking until the name isn't blank
         if name != "":
             return name
         print("Name can't be blank")
 
+#Keeps asking until the product is in the product list
 def get_product():
     while True:
         product = input("Product: ").strip().lower()
@@ -24,6 +26,7 @@ def get_product():
 def get_quantity():
     while True:
         text = input("Quantity (batches): ").strip()
+        # Keeps asking until the quantity is a whole number above 0
         try:
             quantity = int(text)
             if quantity > 0:
@@ -36,6 +39,7 @@ def get_due_date():
     while True:
         date = input("Due date (YYYY-MM-DD): ").strip()
         parts = date.split("-")
+        # Checks the date is YYYY-MM-DD with a real month (1-12) and day (1-31)
         if len(parts) == 3 and parts[0].isdigit() and parts[1].isdigit() and parts[2].isdigit():
             if len(parts[0]) == 4 and len(parts[1]) == 2 and len(parts[2]) == 2:
                 month = int(parts[1])
@@ -141,11 +145,11 @@ def update_order(orders):
             print(f"Order #{order['id']} quantity updated.")
         else: 
             order["due"] = get_due_date()
-            print(f"Order # {order['id']} due date updated.")
+            print(f"Order #{order['id']} due date updated.")
     elif choice == "3":
         if order["status"] == "baked":
             order["status"] = "picked up"
-            print(f"order #{order['id']} marked as picked up.")
+            print(f"Order #{order['id']} marked as picked up.")
         else:
             print("Only baked orders can be picked up.")
     elif choice == "4":
@@ -164,14 +168,14 @@ def cancel_order(orders):
     if order is None:
         return
     if order["status"] != "pending":
-        print("Only pending orders can be canceled")
+        print("Only pending orders can be canceled.")
         return
     confirm = input(f"Cancel order #{order['id']} for {order['customer']}? (y/n): ").strip().lower()
     if confirm == "y":
         orders.remove(order)
-        print(f"Order # {order['id']} canceled.")
+        print(f"Order #{order['id']} canceled.")
     else:
-        print("Nothing was canceled")
+        print("Nothing was canceled.")
 
 def manage_orders(orders):
     #Alec: add, view, search, update, cancel orders
@@ -252,10 +256,8 @@ def save_data():
     print("Saving: coming soon!")
 
 
-
-
-
 # ---------- Main menu ----------
+
 
 def show_menu():
     print()
@@ -269,7 +271,6 @@ def show_menu():
     print("7. Save and exit")
 
 
-
 def get_menu_choice():
     #Keeps asking until the user types a number from 1-7
     while True:
@@ -278,7 +279,6 @@ def get_menu_choice():
             return int(choice)
         print("Please pick 1-7")
         show_menu()
-
 
 
 def main():
@@ -307,4 +307,6 @@ def main():
             running = False
         if running:
             input("\nPress Enter to go back to the menu...")
+
+
 main()
