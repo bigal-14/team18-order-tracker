@@ -1,3 +1,4 @@
+import json
 #Small Business Order and Ingredient Tracker
 #Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 #Terminal app for tracking bakery orders, ingredients, and what to bake.
@@ -239,8 +240,9 @@ def show_bake_list(orders):
     for row in sorted(totals.values(), key=row_earliest):
         print(f"{row['product']:<16}{row['batches']:<9}{row['earliest']:<12}")
     
-def manage_inventory():
+def manage_inventory(inventory):
     #Isaac: add, update, remove ingredients
+    print(inventory)
     print("Inventory: coming soon!")
 
 def manage_recipes():
@@ -251,9 +253,26 @@ def check_shortages():
     #Joseph: compare pending orders to inventory and list what is short
     print("Shortage check: coming soon!")
 
-def save_data():
+def save_data(orders, inventory, recipes):
     #Joseph: save orders, inventory, and recipes to files
-    print("Saving: coming soon!")
+    try:
+        with open("OrdersData.JSON", "w") as file:
+            json.dump(orders, file)
+        with open("InventoryData.JSON", "w") as file:
+            json.dump(inventory, file)
+        with open("RecipesData.JSON", "w") as file:
+            json.dump(recipes, file)
+    except Exception as e:
+        print(f"Error saving data: {e}")
+
+def load_data(filename, default):
+    #Joseph: returns data from selected file
+    try:
+        with open(filename, "r") as file:
+            return json.load(file)
+    except Exception as e:
+        print(f"Error loading data: {e}")
+        return default
 
 
 # ---------- Main menu ----------
@@ -282,8 +301,9 @@ def get_menu_choice():
 
 
 def main():
-    orders = []
-
+    orders = load_data("OrdersData.JSON", [])
+    inventory = load_data("InventoryData.JSON", {})
+    recipes = load_data("RecipesData.JSON", {})
     running = True
     while running:
         show_menu()
@@ -296,13 +316,13 @@ def main():
         elif choice == 3:
             show_bake_list(orders)
         elif choice == 4:
-            manage_inventory()
+            manage_inventory(inventory)
         elif choice == 5:
             manage_recipes()
         elif choice == 6:
             check_shortages()
         elif choice == 7:
-            save_data()
+            save_data(orders, inventory, recipes)
             print("Goodbye!")
             running = False
         if running:
