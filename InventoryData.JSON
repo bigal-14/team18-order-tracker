@@ -1,1 +1,16 @@
-{"flour": {"quantity": 0, "unit": "g"}, "butter": {"quantity": 0, "unit": "g"}, "brown sugar": {"quantity": 0, "unit": "g"}, "white sugar": {"quantity": 0, "unit": "g"}, "eggs": {"quantity": 0, "unit": "each"}, "vanilla extract": {"quantity": 0, "unit": "tsp"}, "baking soda": {"quantity": 0, "unit": "tsp"}, "baking powder": {"quantity": 0, "unit": "tsp"}, "salt": {"quantity": 0, "unit": "tsp"}, "chocolate chips": {"quantity": 0, "unit": "g"}, "dark chocolate": {"quantity": 0, "unit": "g"}, "cocoa powder": {"quantity": 0, "unit": "g"}, "milk": {"quantity": 0, "unit": "ml"}, "vegetable oil": {"quantity": 0, "unit": "ml"}}
+{
+  "flour": {"quantity": 5000, "unit": "g", "low": 1000},
+  "butter": {"quantity": 2000, "unit": "g", "low": 500},
+  "brown sugar": {"quantity": 1000, "unit": "g", "low": 300},
+  "white sugar": {"quantity": 3000, "unit": "g", "low": 500},
+  "eggs": {"quantity": 24, "unit": "each", "low": 6},
+  "vanilla extract": {"quantity": 20, "unit": "tsp", "low": 5},
+  "baking soda": {"quantity": 20, "unit": "tsp", "low": 3},
+  "baking powder": {"quantity": 20, "unit": "tsp", "low": 5},
+  "salt": {"quantity": 20, "unit": "tsp", "low": 3},
+  "chocolate chips": {"quantity": 1000, "unit": "g", "low": 300},
+  "dark chocolate": {"quantity": 500, "unit": "g", "low": 170},
+  "cocoa powder": {"quantity": 300, "unit": "g", "low": 60},
+  "milk": {"quantity": 2000, "unit": "ml", "low": 480},
+  "vegetable oil": {"quantity": 1000, "unit": "ml", "low": 160}
+}
