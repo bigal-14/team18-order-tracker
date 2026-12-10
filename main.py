@@ -3,10 +3,7 @@ import json
 #Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 #Terminal app for tracking bakery orders, ingredients, and what to bake.
 
-# ---------- Placeholder functions (each owner replaces theirs) ----------
-
-# Temporary product list until recipes are loaded from RecipesData.JSON
-PRODUCTS = ["chocolate chip", "sugar", "brownies", "muffins", "cake"]
+# ---------- Orders and bake list (Alec) ----------
 
 def get_customer():
     while True:
@@ -15,14 +12,6 @@ def get_customer():
         if name != "":
             return name
         print("Name can't be blank")
-
-#Keeps asking until the product is in the product list
-def get_product():
-    while True:
-        product = input("Product: ").strip().lower()
-        if product in PRODUCTS:
-            return product
-        print("Unknown product. Choose from:", ", ".join(PRODUCTS))
 
 def get_quantity():
     while True:
@@ -58,11 +47,14 @@ def next_order_id(orders):
             highest = order["id"]
     return highest + 1
 
-def add_order(orders):
+def add_order(orders, recipes):
     print()
     print("------ Add Order ------")
+    if len(recipes) == 0:
+        print("No recipes yet. Add recipes before taking orders.")
+        return
     customer = get_customer()
-    product = get_product()
+    product = pick_product(recipes)
     quantity = get_quantity()
     due = get_due_date()
     order = {"id": next_order_id(orders), "customer": customer, "product": product, "quantity": quantity, "due": due, "status": "pending"}
@@ -178,7 +170,7 @@ def cancel_order(orders):
     else:
         print("Nothing was canceled.")
 
-def manage_orders(orders):
+def manage_orders(orders, recipes):
     #Alec: add, view, search, update, cancel orders
     while True:
         print()
@@ -192,7 +184,7 @@ def manage_orders(orders):
         choice = input("Pick a number 1-6: ").strip()
         
         if choice == "1":
-            add_order(orders)
+            add_order(orders, recipes)
         elif choice == "2":
             view_order(orders)
         elif choice == "3":
@@ -235,6 +227,8 @@ def show_bake_list(orders):
     print("-" *37)
     for row in sorted(totals.values(), key=row_earliest):
         print(f"{row['product']:<16}{row['batches']:<9}{row['earliest']:<12}")
+
+#---------- Inventory, recipes, and baking (Isaac) ----------
     
 def get_ingredient_name():
     #Asks for an ingredient name and cleans it so "Flour " and "flour" match
@@ -511,34 +505,59 @@ def mark_order_baked(orders, inventory, recipes):
         print(f"  {ingredient}: {needed[ingredient]:g} {inventory[ingredient]['unit']} (left: {inventory[ingredient]['quantity']:g})")
     return True
 
+#---------- Shortages, low stock, and saving (Joseph) ----------
+
 def check_shortages(inventory, orders, recipes):
     #Joseph: compare pending orders to inventory and list what is short
+    print()
+    print("------ Shortage Check ------")    
     products_needed = {}
     for order in orders:
         if order["status"] == "pending":
             if order["product"] in products_needed:
                 products_needed[order["product"]] += order["quantity"]
             else:
-                products_needed[order["product"]] = {"quantity": order["quantity"]}
+                products_needed[order["product"]] = order["quantity"]
     
     all_ingredients = {}
-    for product, info in products_needed.items():
-        quantity = info["quantity"]
-        for ingredient in recipes[product]:
-            total_needed = int(recipes[product][ingredient]["quantity"]) * quantity
-            if ingredient not in all_ingredients:
-                all_ingredients[ingredient] = total_needed
-            else:
-                all_ingredients[ingredient] += total_needed
+    for product in products_needed:
+        quantity = products_needed[product]
+        if product not in recipes:
+            print(f"No recipe for {product}, so it was skipped.")
+        else:
+            for ingredient in recipes[product]:
+                total_needed = recipes[product][ingredient]["quantity"] * quantity
+                if ingredient not in all_ingredients:
+                    all_ingredients[ingredient] = total_needed
+                else:
+                    all_ingredients[ingredient] += total_needed
 
     count = 0
     for ingredient, total_needed in all_ingredients.items():
-        if inventory[ingredient]["quantity"] < total_needed:
-            print(f"Shortage: {total_needed - inventory[ingredient]['quantity']} {inventory[ingredient]['unit']} of {ingredient}")
+        if ingredient not in inventory:
+            print(f"Shortage: {ingredient} is not in inventory.")
+            count += 1
+        elif inventory[ingredient]["quantity"] < total_needed:
+            missing = total_needed - inventory[ingredient]["quantity"]
+            print(f"Shortage: {missing:g} {inventory[ingredient]['unit']} of {ingredient}")
             count += 1
 
     if count == 0:
         print("No shortages found.")            
+    show_low_stock(inventory)
+
+def show_low_stock(inventory):
+    #Warns about any ingredient at or below its low-stock level.
+    low_items = []
+    for name in sorted(inventory):
+        if inventory[name]["quantity"] <= inventory[name]["low"]:
+            low_items.append(name)
+    if len(low_items) > 0:
+        print()
+        print("LOW STOCK WARNING!!")
+        for name in low_items:
+            item = inventory[name]
+            print(f"  {name}: {item['quantity']:g} {item['unit']} left (low at {item['low']:g})")
 
 def save_data(orders, inventory, recipes):
     #Joseph: save orders, inventory, and recipes to files
@@ -563,7 +582,6 @@ def load_data(filename, default):
 
 
 # ---------- Main menu ----------
-
 
 def show_menu():
     print()
@@ -597,10 +615,11 @@ def main():
         choice = get_menu_choice()
 
         if choice == 1:
-            manage_orders(orders)
+            manage_orders(orders, recipes)
         elif choice == 2:
             if mark_order_baked(orders, inventory, recipes):
                 save_data(orders, inventory, recipes)
+                show_low_stock(inventory)
         elif choice == 3:
             show_bake_list(orders)
         elif choice == 4:
