@@ -207,10 +207,6 @@ def manage_orders(orders):
             print("Please pick 1-6")
 
 
-def mark_order_baked():
-    #Isaac: mark an order baked and subtract its ingredients
-    print("Mark as baked: coming soon!")
-
 def row_earliest(row):
     #Used by sorted() to sort bake list rows by earliest due date
     return row["earliest"]
@@ -374,9 +370,146 @@ def manage_inventory(inventory, recipes):
         else:
             print("Please pick 1-5")
 
-def manage_recipes():
+def pick_product(recipes):
+    #Asks for a product that has a recipe and returns its name
+    while True:
+        product = input("Product: ").strip().lower()
+        if product in recipes:
+            return product
+        print("Unknown product. Choose from:", ", ".join(sorted(recipes)))
+
+def view_recipe(recipes):
+    print()
+    print("------ View Recipe ------")
+    if len(recipes) == 0:
+        print("No recipes yet.")
+        return
+    product = pick_product(recipes)
+    print_recipe(recipes, product)
+
+def print_recipe(recipes, product):
+    print()
+    print(f"One batch of {product} uses:")
+    if len(recipes[product]) == 0:
+        print("  (no ingredients yet)")
+        return
+    print(f"{'Ingredient':<18}{'Amount':>8}  {'Unit':<6}")
+    print("-" * 34)
+    for ingredient in sorted(recipes[product]):
+        item = recipes[product][ingredient]
+        print(f"{ingredient:<18}{item['quantity']:>8g}  {item['unit']:<6}")
+
+def set_recipe_ingredient(recipes, inventory):
+    print()
+    print("------ Set Recipe Ingredient ------")
+    if len(recipes) == 0:
+        print("No recipes yet.")
+        return
+    if len(inventory) == 0:
+        print("Add ingredients to inventory first.")
+        return
+    product = pick_product(recipes)
+    print_recipe(recipes, product)
+    #The ingredient must be in inventory so baking can subtract it later
+    ingredient = pick_ingredient(inventory)
+    unit = inventory[ingredient]["unit"]
+    while True:
+        amount = get_amount(f"Amount per batch ({unit}): ")
+        if amount > 0:
+            break
+        print("Amount must be more than 0. Use Remove to take it out of the recipe.")
+    if ingredient in recipes[product]:
+        print(f"{ingredient} changed in {product}.")
+    else:
+        print(f"{ingredient} added to {product}.")
+    recipes[product][ingredient] = {"quantity": amount, "unit": unit}
+
+def remove_recipe_ingredient(recipes):
+    print()
+    print("------ Remove Recipe Ingredient ------")
+    if len(recipes) == 0:
+        print("No recipes yet.")
+        return
+    product = pick_product(recipes)
+    if len(recipes[product]) == 0:
+        print(f"{product} has no ingredients to remove.")
+        return
+    print_recipe(recipes, product)
+    ingredient = input("Ingredient to remove: ").strip().lower()
+    if ingredient in recipes[product]:
+        del recipes[product][ingredient]
+        print(f"{ingredient} removed from {product}.")
+    else:
+        print(f"{product} doesn't use {ingredient}.")
+
+def manage_recipes(recipes, inventory):
     #Isaac: set what ingredients each product uses per batch
-    print("Recipes: coming soon!")
+    while True:
+        print()
+        print("------ Recipes ------")
+        print("1. View a recipe")
+        print("2. Add or change an ingredient")
+        print("3. Remove an ingredient")
+        print("4. Back to main menu")
+        choice = input("Pick a number 1-4: ").strip()
+
+        if choice == "1":
+            view_recipe(recipes)
+        elif choice == "2":
+            set_recipe_ingredient(recipes, inventory)
+        elif choice == "3":
+            remove_recipe_ingredient(recipes)
+        elif choice == "4":
+            return
+        else:
+            print("Please pick 1-4")
+
+def mark_order_baked(orders, inventory, recipes):
+    #Isaac: mark an order baked and subtract its ingredients
+    print()
+    print("------ Mark Order as Baked ------")
+    pending = []
+    for order in orders:
+        if order["status"] == "pending":
+            pending.append(order)
+    if len(pending) == 0:
+        print("No pending orders.")
+        return False
+    print_order_table(pending)
+    order = pick_order(pending)
+    if order is None:
+        return False
+    product = order["product"]
+    if product not in recipes:
+        print(f"No recipe for {product}. Add one under Recipes first.")
+        return False
+
+    #First pass: work out what this order needs and check every ingredient
+    needed = {}
+    short = []
+    for ingredient in recipes[product]:
+        amount = recipes[product][ingredient]["quantity"] * order["quantity"]
+        needed[ingredient] = amount
+        if ingredient not in inventory:
+            short.append(f"{ingredient}: not in inventory")
+        elif inventory[ingredient]["quantity"] < amount:
+            missing = amount - inventory[ingredient]["quantity"]
+            short.append(f"{ingredient}: short {missing:g} {inventory[ingredient]['unit']}")
+
+    if len(short) > 0:
+        print(f"Not enough stock to bake order #{order['id']}. Nothing was subtracted.")
+        for line in short:
+            print("  " + line)
+        return False
+
+    #Second pass: everything is there, so subtract it all
+    for ingredient in needed:
+        inventory[ingredient]["quantity"] -= needed[ingredient]
+    order["status"] = "baked"
+    print(f"Order #{order['id']} marked as baked. Ingredients used:")
+    for ingredient in sorted(needed):
+        print(f"  {ingredient}: {needed[ingredient]:g} {inventory[ingredient]['unit']} (left: {inventory[ingredient]['quantity']:g})")
+    return True
 
 def check_shortages(inventory, orders, recipes):
     #Joseph: compare pending orders to inventory and list what is short
@@ -466,14 +599,15 @@ def main():
         if choice == 1:
             manage_orders(orders)
         elif choice == 2:
-            mark_order_baked()
+            if mark_order_baked(orders, inventory, recipes):
+                save_data(orders, inventory, recipes)
         elif choice == 3:
             show_bake_list(orders)
         elif choice == 4:
             manage_inventory(inventory, recipes)
             save_data(orders, inventory, recipes)
         elif choice == 5:
-            manage_recipes()
+            manage_recipes(recipes, inventory)
         elif choice == 6:
             check_shortages(inventory, orders, recipes)
         elif choice == 7:
