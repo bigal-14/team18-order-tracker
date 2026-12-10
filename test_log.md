@@ -26,7 +26,8 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 18 | Invalid | Add Order | Product: `CC` | "Unknown product. Choose from: chocolate chip, sugar, brownies, muffins, cake"; asks again | "Unknown product. Choose from: chocolate chip, sugar, brownies, muffins, cake"; asks again | Pass |
 | 19 | Invalid | Add Order | Quantity: `two` | "Please enter a whole number"; asks again | "Please enter a whole number"; asks again | Pass |
 | 20 | Invalid | Add Order | Quantity: `-3` | "Quantity must be more than 0."; asks again | "Quantity must be more than 0."; asks again | Pass |
-| 21 | Boundary | Add Order | Quantity: 0 | "Quantity must be more than 0."; asks again | "Quantity must be more than 0."; asks again | Pass || 22 | Boundary | Add Order | Quantity: `1` | Accepted; asks for due date | Accepted; asks for due date | Pass |
+| 21 | Boundary | Add Order | Quantity: 0 | "Quantity must be more than 0."; asks again | "Quantity must be more than 0."; asks again | Pass |
+| 22 | Boundary | Add Order | Quantity: `1` | Accepted; asks for due date | Accepted; asks for due date | Pass |
 | 23 | Invalid | Add Order | Due date: `12/5` | "Use YYYY-MM-DD"; asks again | "Use YYYY-MM-DD"; asks again | Pass |
 | 24 | Invalid | Add Order | Due date: `2026-13-01` | "Use YYYY-MM-DD"; asks again | "Use YYYY-MM-DD"; asks again | Pass |
 | 25 | Boundary | Add Order | Due date: `2026-12-31` | Accepted | Accepted | Pass |
@@ -71,3 +72,38 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 64 | Normal | Bake List | Add Lee, brownies, 1, 2026-12-10; pick 3 | chocolate chip (12-09) listed first, then brownies (12-10) | chocolate chip (12-09) listed first, then brownies (12-10) | Pass |
 | 65 | Normal | Bake List | Cancel Max's order; pick 3 | brownies (12-10) first, then chocolate chip, 2 batches, 2026-12-12 | brownies (12-10) first, then chocolate chip, 2 batches, 2026-12-12 | Pass |
 | 66 | Normal | Bake List | Update Sam's quantity to 1; pick 3 | chocolate chip now shows 1 batch | chocolate chip now shows 1 batch | Pass |
+| 67 | Normal | View Inventory | Pick 4, then 1 | Table of all ingredients sorted A-Z with amount, unit, low-stock level | Table of all ingredients sorted A-Z with amount, unit, low-stock level | Pass |
+| 68 | Normal | Add Ingredient | " Yeast ", 50, g, 10 | "yeast added."; shows in View as yeast 50 g, low 10 | "yeast added."; shows in View as yeast 50 g, low 10 | Pass |
+| 69 | Invalid | Add Ingredient | Name: flour | "flour is already in inventory. Use Update instead." | "flour is already in inventory. Use Update instead." | Pass |
+| 70 | Invalid | Add Ingredient | Amount: abc | "Please enter a number"; asks again | "Please enter a number"; asks again | Pass |
+| 71 | Invalid | Add Ingredient | Amount: -5 | "Amount can't be negative."; asks again | "Amount can't be negative."; asks again | Pass |
+| 72 | Boundary | Add Ingredient | Amount: 0 | Accepted | Accepted | Pass |
+| 73 | Invalid | Add Ingredient | Unit: just Enter | "Unit can't be blank"; asks again | "Unit can't be blank"; asks again | Pass |
+| 74 | Normal | Update Ingredient | flour, option 1, 3000 | "flour amount updated."; View shows 3000 | "flour amount updated."; View shows 3000 | Pass |
+| 75 | Normal | Update Ingredient | flour, option 2, 500 | "flour now has 3500 g." | "flour now has 3500 g." | Pass |
+| 76 | Normal | Update Ingredient | eggs, option 3, 12 | "eggs low-stock level updated."; View shows low 12 | "eggs low-stock level updated."; View shows low 12 | Pass |
+| 77 | Invalid | Update Ingredient | Name: sugar | "Unknown ingredient. Choose from: ..."; asks again | "Unknown ingredient. Choose from: ..."; asks again | Pass |
+| 78 | Invalid | Update Ingredient | flour, option 9 | "Please pick 1-4" | "Please pick 1-4" | Pass |
+| 79 | Normal | Remove Ingredient | yeast (not in any recipe), y | "yeast removed."; gone from View | "yeast removed."; gone from View | Pass |
+| 80 | Normal | Remove Ingredient | yeast, n | "Nothing was removed." | "Nothing was removed." | Pass |
+| 81 | Invalid | Remove Ingredient | flour | "Can't remove flour. It is used in: ..." | "Can't remove flour. It is used in: ..." | Pass |
+| 82 | Invalid | Inventory Menu | 9 | "Please pick 1-5"; menu shows again | "Please pick 1-5"; menu shows again | Pass |
+| 83 | Normal | View Recipe | muffins | Table of what one batch of muffins uses | Table of what one batch of muffins uses | Pass |
+| 84 | Invalid | View Recipe | xyz | "Unknown product. Choose from: ..."; asks again | "Unknown product. Choose from: ..."; asks again | Pass |
+| 85 | Normal | Set Recipe Ingredient | muffins, milk, 250 | "milk changed in muffins."; View shows 250 ml | "milk changed in muffins."; View shows 250 ml | Pass |
+| 86 | Normal | Set Recipe Ingredient | muffins, cocoa powder, 20 | "cocoa powder added to muffins." | "cocoa powder added to muffins." | Pass |
+| 87 | Invalid | Set Recipe Ingredient | Ingredient: blueberries (not in inventory) | "Unknown ingredient. Choose from: ..."; asks again | "Unknown ingredient. Choose from: ..."; asks again | Pass |
+| 88 | Boundary | Set Recipe Ingredient | Amount: 0 | "Amount must be more than 0..."; asks again | "Amount must be more than 0..."; asks again | Pass |
+| 89 | Normal | Remove Recipe Ingredient | muffins, salt | "salt removed from muffins." | "salt removed from muffins." | Pass |
+| 90 | Invalid | Remove Recipe Ingredient | muffins, yeast | "muffins doesn't use yeast." | "muffins doesn't use yeast." | Pass |
+| 91 | Invalid | Recipes Menu | 9 | "Please pick 1-4"; menu shows again | "Please pick 1-4"; menu shows again | Pass |
+| 92 | Empty data | Mark as Baked | No pending orders | "No pending orders." | "No pending orders." | Pass |
+| 93 | Normal | Mark as Baked | jeff, muffins, 2 batches (enough stock) | "Order #1 marked as baked."; lists each ingredient used and what is left; flour 5000 -> 4500 | "Order #1 marked as baked."; lists each ingredient used and what is left; flour 5000 -> 4500 | Pass |
+| 94 | Normal | Mark as Baked | Amy, chocolate chip, 5 batches (only 1000 g chips) | "Not enough stock... Nothing was subtracted." and "chocolate chips: short 500 g"; inventory unchanged | "Not enough stock... Nothing was subtracted." and "chocolate chips: short 500 g"; inventory unchanged | Pass |
+| 95 | Boundary | Mark as Baked | Set chocolate chips to exactly 1500, bake Amy's order | Bakes; chocolate chips left: 0 | Bakes; chocolate chips left: 0 | Pass |
+| 96 | Invalid | Mark as Baked | Order ID: abc | "Please enter a number." | "Please enter a number." | Pass |
+| 97 | Invalid | Mark as Baked | Order ID: 9 | "No order with ID 9." | "No order with ID 9." | Pass |
+| 98 | Normal | Mark as Baked | Order already baked | Not in the list; "No order with ID ..." if typed | Not in the list; "No order with ID ..." if typed | Pass |
+| 99 | Persistence | Mark as Baked | Bake an order, close the app (Ctrl+C), restart | Order still "baked" and inventory still lowered (saved right after baking) | Order still "baked" and inventory still lowered (saved right after baking) | Pass |
+| 100 | Normal | Picked up after baking | Orders > Update > baked order > 3 | "marked as picked up." | "marked as picked up." | Pass |
+
