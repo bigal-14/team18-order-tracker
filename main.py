@@ -240,10 +240,139 @@ def show_bake_list(orders):
     for row in sorted(totals.values(), key=row_earliest):
         print(f"{row['product']:<16}{row['batches']:<9}{row['earliest']:<12}")
     
-def manage_inventory(inventory):
-    #Isaac: add, update, remove ingredients
-    print(inventory)
-    print("Inventory: coming soon!")
+def get_ingredient_name():
+    #Asks for an ingredient name and cleans it so "Flour " and "flour" match
+    while True:
+        name = input("Ingredient name: ").strip().lower()
+        if name != "":
+            return name
+        print("Name can't be blank")
+
+def get_amount(prompt):
+    #Keeps asking until the user types a number that is 0 or more
+    while True:
+        text = input(prompt).strip()
+        try:
+            amount = float(text)
+            if amount >= 0:
+                return amount
+            print("Amount can't be negative.")
+        except ValueError:
+            print("Please enter a number")
+
+def pick_ingredient(inventory):
+    #Asks for an ingredient that is already in inventory and returns its name
+    while True:
+        name = get_ingredient_name()
+        if name in inventory:
+            return name
+        print("Unknown ingredient. Choose from:", ", ".join(sorted(inventory)))
+
+def view_inventory(inventory):
+    print()
+    print("------ Inventory ------")
+    if len(inventory) == 0:
+        print("No ingredients yet.")
+        return
+    print(f"{'Ingredient':<18}{'Amount':>10}  {'Unit':<6}{'Low at':>8}")
+    print("-" * 44)
+    for name in sorted(inventory):
+        item = inventory[name]
+        print(f"{name:<18}{item['quantity']:>10g}  {item['unit']:<6}{item.get('low', 0):>8g}")
+
+def add_ingredient(inventory):
+    print()
+    print("------ Add Ingredient ------")
+    name = get_ingredient_name()
+    if name in inventory:
+        print(f"{name} is already in inventory. Use Update instead.")
+        return
+    quantity = get_amount("Amount on hand: ")
+    unit = input("Unit (g, ml, tsp, each): ").strip().lower()
+    while unit == "":
+        print("Unit can't be blank")
+        unit = input("Unit (g, ml, tsp, each): ").strip().lower()
+    low = get_amount("Warn me when it drops to: ")
+    inventory[name] = {"quantity": quantity, "unit": unit, "low": low}
+    print(f"{name} added.")
+
+def update_ingredient(inventory):
+    print()
+    print("------ Update Ingredient ------")
+    if len(inventory) == 0:
+        print("No ingredients yet.")
+        return
+    view_inventory(inventory)
+    name = pick_ingredient(inventory)
+    print()
+    print("1. Set amount on hand")
+    print("2. Add to amount (restock)")
+    print("3. Change low-stock level")
+    print("4. Back")
+    choice = input("Pick a number 1-4: ").strip()
+
+    if choice == "1":
+        inventory[name]["quantity"] = get_amount("New amount: ")
+        print(f"{name} amount updated.")
+    elif choice == "2":
+        added = get_amount("Amount to add: ")
+        inventory[name]["quantity"] += added
+        print(f"{name} now has {inventory[name]['quantity']:g} {inventory[name]['unit']}.")
+    elif choice == "3":
+        inventory[name]["low"] = get_amount("New low-stock level: ")
+        print(f"{name} low-stock level updated.")
+    elif choice == "4":
+        return
+    else:
+        print("Please pick 1-4")
+
+def remove_ingredient(inventory, recipes):
+    print()
+    print("------ Remove Ingredient ------")
+    if len(inventory) == 0:
+        print("No ingredients yet.")
+        return
+    view_inventory(inventory)
+    name = pick_ingredient(inventory)
+    #Don't let the user remove something a recipe still needs
+    used_by = []
+    for product in recipes:
+        if name in recipes[product]:
+            used_by.append(product)
+    if len(used_by) > 0:
+        print(f"Can't remove {name}. It is used in:", ", ".join(used_by))
+        return
+    confirm = input(f"Remove {name}? (y/n): ").strip().lower()
+    if confirm == "y":
+        del inventory[name]
+        print(f"{name} removed.")
+    else:
+        print("Nothing was removed.")
+
+def manage_inventory(inventory, recipes):
+    #Isaac: view, add, update, and remove ingredients
+    while True:
+        print()
+        print("------ Inventory ------")
+        print("1. View inventory")
+        print("2. Add ingredient")
+        print("3. Update ingredient")
+        print("4. Remove ingredient")
+        print("5. Back to main menu")
+        choice = input("Pick a number 1-5: ").strip()
+
+        if choice == "1":
+            view_inventory(inventory)
+        elif choice == "2":
+            add_ingredient(inventory)
+        elif choice == "3":
+            update_ingredient(inventory)
+        elif choice == "4":
+            remove_ingredient(inventory, recipes)
+        elif choice == "5":
+            return
+        else:
+            print("Please pick 1-5")
 
 def manage_recipes():
     #Isaac: set what ingredients each product uses per batch
@@ -341,7 +470,8 @@ def main():
         elif choice == 3:
             show_bake_list(orders)
         elif choice == 4:
-            manage_inventory(inventory)
+            manage_inventory(inventory, recipes)
+            save_data(orders, inventory, recipes)
         elif choice == 5:
             manage_recipes()
         elif choice == 6:
