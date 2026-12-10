@@ -249,9 +249,34 @@ def manage_recipes():
     #Isaac: set what ingredients each product uses per batch
     print("Recipes: coming soon!")
 
-def check_shortages():
+def check_shortages(inventory, orders, recipes):
     #Joseph: compare pending orders to inventory and list what is short
-    print("Shortage check: coming soon!")
+    products_needed = {}
+    for order in orders:
+        if order["status"] == "pending":
+            if order["product"] in products_needed:
+                products_needed[order["product"]] += order["quantity"]
+            else:
+                products_needed[order["product"]] = {"quantity": order["quantity"]}
+    
+    all_ingredients = {}
+    for product, info in products_needed.items():
+        quantity = info["quantity"]
+        for ingredient in recipes[product]:
+            total_needed = int(recipes[product][ingredient]["quantity"]) * quantity
+            if ingredient not in all_ingredients:
+                all_ingredients[ingredient] = total_needed
+            else:
+                all_ingredients[ingredient] += total_needed
+
+    count = 0
+    for ingredient, total_needed in all_ingredients.items():
+        if inventory[ingredient]["quantity"] < total_needed:
+            print(f"Shortage: {total_needed - inventory[ingredient]['quantity']} {inventory[ingredient]['unit']} of {ingredient}")
+            count += 1
+
+    if count == 0:
+        print("No shortages found.")            
 
 def save_data(orders, inventory, recipes):
     #Joseph: save orders, inventory, and recipes to files
@@ -320,7 +345,7 @@ def main():
         elif choice == 5:
             manage_recipes()
         elif choice == 6:
-            check_shortages()
+            check_shortages(inventory, orders, recipes)
         elif choice == 7:
             save_data(orders, inventory, recipes)
             print("Goodbye!")
