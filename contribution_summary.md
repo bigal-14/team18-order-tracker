@@ -65,13 +65,17 @@
 - **Sample data:** starting inventory amounts and low-stock levels in `InventoryData.JSON`.
  
 ### Tests
-- [Isaac: add your test numbers from `test_log.md`]
+- Wrote and ran tests #67 to #100 in `test_log.md`: inventory, recipes, and mark as baked.
+- Covered normal, invalid, boundary, and empty data cases, including baking with exactly enough stock (stock goes to 0) and a save-and-restart test confirming baked orders and lowered inventory are restored.
+- Fixed the formatting of row #22 in the test log.
  
 ### Documentation
 - Comments explaining the inventory, recipe, and baking logic in `main.py`.
  
 ### Review work
-- Reviewed and merged PR #10 (Alec: main menu) and PR #23 (Alec: shortage fixes).
+- Reviewed and merged PR #10 (Alec: main menu).
+- Reviewed and merged PR #23 (Alec: shortage fixes and low-stock alerts).
+- Reviewed and merged PR #24 (Alec: README and contribution summary).
  
 ### Pull requests and commits
 | Pull request | What it added |
@@ -81,10 +85,11 @@
 ### Commits
 | Commit | Date | Message |
 | --- | --- | --- |
-| 23cb6a4 | Dec 9 | Add, view, add, update, and remove inventory (inventory branch) |
+| 23cb6a4 | Dec 9 | Add, view, add, update, and remove inventory (first version, inventory branch) |
 | 5bb607f | Dec 10 | Add inventory view, add, update, and remove. |
 | c6646ae | Dec 10 | Add recipes menu and mark order as baked. |
 | e23fbb5 | Dec 10 | Add starting inventory amounts and low-stock levels. |
+| d93c5fb | Dec 10 | Fix formatting and add new test cases in test_log.md |
 
 ## Joseph Jensen (Jensenjs35)
 
