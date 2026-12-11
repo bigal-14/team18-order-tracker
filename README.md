@@ -66,8 +66,9 @@ The main menu gives you 7 options. Type a number then press enter.
 | `RecipesData.JSON` | What each product uses per batch |
 
 ## Known limitations
-- If the order wiht the highest ID is canceled, the next new order can reuse that ID number
+- If the order with the highest ID is canceled, the next new order can reuse that ID number.
 - The date check makes sure the format, month, and day are in range, but it doesn't catch impossible dates like 2027-02-31.
 - Each ingredient uses one unit (for example, flour is always in grams). There are no unit conversions.
 - If a data file is missing or broken, the app starts with that data empty. Saving on exit then overwrites the broken file.
 - The app runs in the terminal only and tracks one business at a time.
+- Picked-up orders stay in the order list. There's not a way to remove old orders.

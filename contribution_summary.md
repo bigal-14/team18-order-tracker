@@ -17,12 +17,15 @@
 - **Products from recipes:** Add Order now checks products against the recipes file instead of a fixed list.
 
 ### Tests
-- Wrote and ran tests #1 to #66 in `test_log.md`: main menu, Orders menu, add, view, search, update, cancel, and bake list.
-- Covered normal, invalid, boundary, and empty data cases.
-- Found and fixed 3 bugs, each logged as a Fail with a passing Retest:
+- Wrote and ran tests #1 to #66 and #101 to #117 in `test_log.md`: main menu, Orders menu, add, view, search, update, cancel, bake list, shortage check, low stock, products from recipes, missing and broken files, and save and restart.
+- Covered normal, invalid, boundary, empty data, missing files, and bad file cases. 
+- Found and fixed 6 bugs, each logged as a Fail with a passing Retest:
     - TypeError in `pick_order` from a missing `()` after `.strip` (#41 to #43)
     - Indentation bug that printed the wrong update message (#42 to #43)
     - KeyError in the bake list from a misplaced bracket (#61 to #62)
+    - Shortage check crash with two orders of the same product (#105 to #106)
+    - Shortage check rounding 0.5 down to 0 (#107 to #108)
+    - Shortage check crashes with a missing inventory file or broken recipe file (#112 to #115)
 
 ### Documentation
 - `README.md`: purpose, team, features, how to run and use the app, files, and known limitations.
@@ -40,7 +43,8 @@
 | PR #16: Order manager | Add, view, search, update, and cancel orders, with tests |
 | PR #17: Bake list | Bake list totals by product, sorted by due date, with tests |
 | PR #23: Fixes on some functions | Shortage check fixes, low-stock alerts, products from recipes |
-| PR #[number]: docs | README, contribution summary |
+| PR #24: docs | README, contribution summary |
+| PR #[number]: more-tests | Tests #101 to #117, updated contribution summary |
 
 ### Commits
 | Commit | Date | Message |
@@ -55,6 +59,7 @@
 | ad282a4 | Dec 8 | Add bake list with totals and sorting |
 | 20514df | Dec 8 | some fixes (cleaned up messages and comments) |
 | 9f57f18 | Dec 10 | Update main.py (shortage fixes, low-stock alerts, products from recipes) |
+| 752681e | Dec 10 | README, contribution summary |
 
 ## Isaac Kirby (ikirby29)
 
@@ -77,7 +82,7 @@
 - Reviewed and merged PR #23 (Alec: shortage fixes and low-stock alerts).
 - Reviewed and merged PR #24 (Alec: README and contribution summary).
  
-### Pull requests and commits
+### Pull requests
 | Pull request | What it added |
 | --- | --- |
 | PR #22: recipes-and-baking | Inventory, recipes, mark as baked, starting inventory |
@@ -90,6 +95,7 @@
 | c6646ae | Dec 10 | Add recipes menu and mark order as baked. |
 | e23fbb5 | Dec 10 | Add starting inventory amounts and low-stock levels. |
 | d93c5fb | Dec 10 | Fix formatting and add new test cases in test_log.md |
+| 32ae927 | Dec 10 | Updated Isaac contribution section |
 
 ## Joseph Jensen (Jensenjs35)
 
@@ -107,12 +113,12 @@
 ### Review work
 - Reviewed and merged PR #17 (Alec: bake list and order manager).
  
-### Pull requests and commits
+### Pull requests
 | Pull request | What it added |
 | --- | --- |
 | PR #18, #19, #21 | Saving, loading, and the shortage check (from his codespace). PR #20 was closed without merging. |
  
- ### Commits
+### Commits
 | Commit | Date | Message |
 | --- | --- | --- |
 | 7ce0ede | Dec 8 | Add files via upload (InventoryData.JSON and RecipesData.JSON) |

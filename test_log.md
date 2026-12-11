@@ -2,7 +2,7 @@
 
 Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 
-## Main Menu
+## Tests
 
 | # | Type | Feature | Input | Expected Result | Actual Result | Pass/Fail |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -106,4 +106,20 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 98 | Normal | Mark as Baked | Order already baked | Not in the list; "No order with ID ..." if typed | Not in the list; "No order with ID ..." if typed | Pass |
 | 99 | Persistence | Mark as Baked | Bake an order, close the app (Ctrl+C), restart | Order still "baked" and inventory still lowered (saved right after baking) | Order still "baked" and inventory still lowered (saved right after baking) | Pass |
 | 100 | Normal | Picked up after baking | Orders > Update > baked order > 3 | "marked as picked up." | "marked as picked up." | Pass |
-
+| 101 | Retest | Update Order | Same as #44, after removing the space | "Order #1 due date updated." | "Order #1 due date updated." | Pass |
+| 102 | Retest | Cancel Order | Same as #55, after removing the space | "Order #2 canceled." | "Order #2 canceled." | Pass |
+| 103 | Retest | Add Order | Same as #18 (product: CC), after switching to products from recipes | "Unknown product. Choose from: brownies, cake, chocolate chip, muffins, sugar"; asks again | "Unknown product. Choose from: brownies, cake, chocolate chip, muffins, sugar"; asks again | Pass |
+| 104 | Missing file | Add Order | Delete RecipesData.JSON; add an order | "No recipes yet. Add recipes before taking orders." | "No recipes yet. Add recipes before taking orders." | Pass |
+| 105 | Normal | Shortage Check | Two pending muffin orders; pick 6 | No crash; shortage results show | Crashed: TypeError (adding a number to a dictionary) | Fail |
+| 106 | Retest | Shortage Check | Same as #105, after storing a plain number | No crash; "No shortages found." | No crash; "No shortages found." | Pass |
+| 107 | Boundary | Shortage Check | Salt set to 0.4; only order is 1 batch of sugar (needs 0.5); pick 6 | "Shortage: 0.1 tsp of salt" | "No shortages found." (int() rounded 0.5 down to 0) | Fail |
+| 108 | Retest | Shortage Check | Same as #107, after removing int() | "Shortage: 0.1 tsp of salt" | "Shortage: 0.1 tsp of salt", then a low-stock warning for salt | Pass |
+| 109 | Boundary | Low Stock | Set eggs to 6 (low at 6); pick 6 | "LOW STOCK WARNING!!" with eggs: 6 each left | "LOW STOCK WARNING!!" with eggs: 6 each left (low at 6) | Pass |
+| 110 | Boundary | Low Stock | Set eggs to 7 (low at 6); pick 6 | No warning for eggs | No warning for eggs | Pass |
+| 111 | Normal | Low Stock | Eggs at 8; bake jeff's muffin order (uses 4) | Warning shows right after baking | "eggs: 4 each (left: 4)", then "LOW STOCK WARNING!!" with eggs: 4 each left (low at 6) | Pass |
+| 112 | Missing file | Shortage Check | Delete InventoryData.JSON; restart; pick 6 | Each ingredient listed as "not in inventory"; no crash | Crashed: KeyError 'flour' | Fail |
+| 113 | Retest | Shortage Check | Same as #112, after checking `not in inventory` first | Each ingredient listed as "not in inventory"; no crash | "Shortage: flour is not in inventory." and the rest listed; no crash | Pass |
+| 114 | Bad file | Shortage Check | Break RecipesData.JSON; restart with a pending order; pick 6 | "No recipe for muffins, so it was skipped."; no crash | Crashed: KeyError 'muffins' | Fail |
+| 115 | Retest | Shortage Check | Same as #114, after checking `not in recipes` first | "No recipe for muffins, so it was skipped."; no crash | "No recipe for muffins, so it was skipped."; no crash | Pass |
+| 116 | Empty data | Shortage Check | No pending orders; pick 6 | "No shortages found." | "No shortages found." | Pass |
+| 117 | Normal | Save and Restart | Add an order, pick 7, run the app again, view orders | The new order is still there | The new order is still there with the same status | Pass |
