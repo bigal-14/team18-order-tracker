@@ -44,7 +44,7 @@
 | PR #17: Bake list | Bake list totals by product, sorted by due date, with tests |
 | PR #23: Fixes on some functions | Shortage check fixes, low-stock alerts, products from recipes |
 | PR #24: docs | README, contribution summary |
-| PR #[number]: more-tests | Tests #101 to #117, updated contribution summary |
+| PR #25: more-tests | Tests #101 to #117, updated contribution summary |
 
 ### Commits
 | Commit | Date | Message |
