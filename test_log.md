@@ -123,3 +123,32 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 115 | Retest | Shortage Check | Same as #114, after checking `not in recipes` first | "No recipe for muffins, so it was skipped."; no crash | "No recipe for muffins, so it was skipped."; no crash | Pass |
 | 116 | Empty data | Shortage Check | No pending orders; pick 6 | "No shortages found." | "No shortages found." | Pass |
 | 117 | Normal | Save and Restart | Add an order, pick 7, run the app again, view orders | The new order is still there | The new order is still there with the same status | Pass |
+| 118 | Normal | Save Data | Add order, pick 7, restart | Order still there | Order still there | Pass |
+| 119 | Persistence | Save Data | Restock flour +500, back to menu, Ctrl+C, restart | Flour still +500 | Flour 5500 g | Pass |
+| 120 | Persistence | Save Data | Add order, back to menu, Ctrl+C, restart | Order still there | Order lost | Fail |
+| 121 | Persistence | Save Data | Change recipe amount, back to menu, Ctrl+C, restart | Change still there | Old amount back | Fail |
+| 122 | Empty data | Load Data | Delete all 3 files, start app | 3 load errors; menu shows | 3 load errors; menu shows | Pass |
+| 123 | Invalid | Load Data | `{bad` in RecipesData.JSON, start, pick 7 | Error; no recipes; no crash; file becomes `{}` | Same | Pass |
+| 124 | Invalid | Load Data | `{}` in OrdersData.JSON, add order | Order added, no crash | Crash: AttributeError (dict has no append) | Fail |
+| 125 | Empty data | Shortage Check | No orders, no inventory; pick 6 | "No shortages found." | "No shortages found." | Pass |
+| 126 | Normal | Shortage Check | Choc chip x2 (600 g); chips 1000 | "No shortages found." | "No shortages found." | Pass |
+| 127 | Normal | Shortage Check | Choc chip x5 (1500 g); chips 1000 | Short 500 g chips | Short 500 g chips | Pass |
+| 128 | Normal | Shortage Check | Two choc chip x2 orders (1200 g); chips 1000 | Short 200 g chips | Short 200 g chips | Pass |
+| 129 | Normal | Shortage Check | Flour 800; muffins x2 + cake x2 (1000 g) | Short 200 g flour | Short 200 g flour | Pass |
+| 130 | Boundary | Shortage Check | Chips 900; choc chip x3 (900 g) | "No shortages found." | "No shortages found." | Pass |
+| 131 | Boundary | Shortage Check | Chips 899; choc chip x3 (900 g) | Short 1 g chips | Short 1 g chips | Pass |
+| 132 | Normal | Shortage Check | Only baked/picked up orders; chips 10 | "No shortages found." | "No shortages found." | Pass |
+| 133 | Normal | Shortage Check | Choc chip x2, update to x4 (1200 g) | Short 200 g chips | Short 200 g chips | Pass |
+| 134 | Normal | Shortage Check | Baking powder 5; cake x3 (7.5 tsp) | Short 2.5 tsp | Short 2.5 tsp | Pass |
+| 135 | Normal | Shortage Check | Choc chip x5; pick 6, then View Inventory | Inventory unchanged | Inventory unchanged | Pass |
+| 136 | Invalid | Shortage Check | Remove muffins recipe, keep muffins order | "No recipe for muffins" skipped; no crash | Same | Pass |
+| 137 | Invalid | Shortage Check | Remove cocoa powder from inventory; brownies x1 | "cocoa powder is not in inventory" | Same | Pass |
+| 138 | Normal | Shortage Check | Flour 900; choc chip x5 | Shortage lines first, then low stock warning | Same | Pass |
+| 139 | Normal | Low Stock | All above low level; pick 6 | No warning | No warning | Pass |
+| 140 | Normal | Low Stock | Flour 900 (low 1000); pick 6 | Warning: flour 900 g | Warning: flour 900 g | Pass |
+| 141 | Boundary | Low Stock | Flour 1000 (low 1000); pick 6 | Warning shows | Warning shows | Pass |
+| 142 | Boundary | Low Stock | Flour 1001 (low 1000); pick 6 | No warning | No warning | Pass |
+| 143 | Normal | Low Stock | Brown sugar 300, butter 500, flour 1000; pick 6 | One warning, A-Z list | Same | Pass |
+| 144 | Normal | Low Stock | Flour 900, restock +500; pick 6 | Flour not in warning | No warning | Pass |
+| 145 | Normal | Low Stock | Bake choc chip x3 | Warning: chips 100 g | Warning: chips 100 g | Pass |
+| 146 | Invalid | Low Stock | Remove "low" from flour, start, pick 6 | No crash | Crash: KeyError 'low' | Fail |

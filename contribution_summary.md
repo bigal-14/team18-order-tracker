@@ -105,11 +105,16 @@
 - **Data files:** created `OrdersData.JSON`, `InventoryData.JSON`, and `RecipesData.JSON`, including all 5 recipes.
  
 ### Tests
-- [Joseph: add your test numbers from `test_log.md`]
+-Wrote and ran tests #101 to #129 in test_log.md: saving and loading, the shortage check, and low-stock alerts.
+Covered normal, invalid, boundary, empty data, and persistence cases.
+-Found 4 bugs, each logged as a Fail:
+-Orders and recipe changes are lost if the app is closed before exiting (#103, #104)
+-Add Order crashes when OrdersData.JSON holds {} instead of a list (#107)
+-KeyError in show_low_stock when an ingredient has no "low" level (#129)
  
 ### Documentation
-- [Joseph: add anything you documented]
- 
+-Comments explaining the saving, loading, and shortage check logic in main.py.
+
 ### Review work
 - Reviewed and merged PR #17 (Alec: bake list and order manager).
  
