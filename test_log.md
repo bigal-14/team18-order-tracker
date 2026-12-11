@@ -106,4 +106,32 @@ Team 18: Alec Frazier, Isaac Kirby, Joseph Jensen
 | 98 | Normal | Mark as Baked | Order already baked | Not in the list; "No order with ID ..." if typed | Not in the list; "No order with ID ..." if typed | Pass |
 | 99 | Persistence | Mark as Baked | Bake an order, close the app (Ctrl+C), restart | Order still "baked" and inventory still lowered (saved right after baking) | Order still "baked" and inventory still lowered (saved right after baking) | Pass |
 | 100 | Normal | Picked up after baking | Orders > Update > baked order > 3 | "marked as picked up." | "marked as picked up." | Pass |
-
+| 101 | Normal | Save Data | Add order, pick 7, restart | Order still there | Order still there | Pass |
+| 102 | Persistence | Save Data | Restock flour +500, back to menu, Ctrl+C, restart | Flour still +500 | Flour 5500 g | Pass |
+| 103 | Persistence | Save Data | Add order, back to menu, Ctrl+C, restart | Order still there | Order lost | Fail |
+| 104 | Persistence | Save Data | Change recipe amount, back to menu, Ctrl+C, restart | Change still there | Old amount back | Fail |
+| 105 | Empty data | Load Data | Delete all 3 files, start app | 3 load errors; menu shows | 3 load errors; menu shows | Pass |
+| 106 | Invalid | Load Data | `{bad` in RecipesData.JSON, start, pick 7 | Error; no recipes; no crash; file becomes `{}` | Same | Pass |
+| 107 | Invalid | Load Data | `{}` in OrdersData.JSON, add order | Order added, no crash | Crash: AttributeError (dict has no append) | Fail |
+| 108 | Empty data | Shortage Check | No orders, no inventory; pick 6 | "No shortages found." | "No shortages found." | Pass |
+| 109 | Normal | Shortage Check | Choc chip x2 (600 g); chips 1000 | "No shortages found." | "No shortages found." | Pass |
+| 110 | Normal | Shortage Check | Choc chip x5 (1500 g); chips 1000 | Short 500 g chips | Short 500 g chips | Pass |
+| 111 | Normal | Shortage Check | Two choc chip x2 orders (1200 g); chips 1000 | Short 200 g chips | Short 200 g chips | Pass |
+| 112 | Normal | Shortage Check | Flour 800; muffins x2 + cake x2 (1000 g) | Short 200 g flour | Short 200 g flour | Pass |
+| 113 | Boundary | Shortage Check | Chips 900; choc chip x3 (900 g) | "No shortages found." | "No shortages found." | Pass |
+| 114 | Boundary | Shortage Check | Chips 899; choc chip x3 (900 g) | Short 1 g chips | Short 1 g chips | Pass |
+| 115 | Normal | Shortage Check | Only baked/picked up orders; chips 10 | "No shortages found." | "No shortages found." | Pass |
+| 116 | Normal | Shortage Check | Choc chip x2, update to x4 (1200 g) | Short 200 g chips | Short 200 g chips | Pass |
+| 117 | Normal | Shortage Check | Baking powder 5; cake x3 (7.5 tsp) | Short 2.5 tsp | Short 2.5 tsp | Pass |
+| 118 | Normal | Shortage Check | Choc chip x5; pick 6, then View Inventory | Inventory unchanged | Inventory unchanged | Pass |
+| 119 | Invalid | Shortage Check | Remove muffins recipe, keep muffins order | "No recipe for muffins" skipped; no crash | Same | Pass |
+| 120 | Invalid | Shortage Check | Remove cocoa powder from inventory; brownies x1 | "cocoa powder is not in inventory" | Same | Pass |
+| 121 | Normal | Shortage Check | Flour 900; choc chip x5 | Shortage lines first, then low stock warning | Same | Pass |
+| 122 | Normal | Low Stock | All above low level; pick 6 | No warning | No warning | Pass |
+| 123 | Normal | Low Stock | Flour 900 (low 1000); pick 6 | Warning: flour 900 g | Warning: flour 900 g | Pass |
+| 124 | Boundary | Low Stock | Flour 1000 (low 1000); pick 6 | Warning shows | Warning shows | Pass |
+| 125 | Boundary | Low Stock | Flour 1001 (low 1000); pick 6 | No warning | No warning | Pass |
+| 126 | Normal | Low Stock | Brown sugar 300, butter 500, flour 1000; pick 6 | One warning, A-Z list | Same | Pass |
+| 127 | Normal | Low Stock | Flour 900, restock +500; pick 6 | Flour not in warning | No warning | Pass |
+| 128 | Normal | Low Stock | Bake choc chip x3 | Warning: chips 100 g | Warning: chips 100 g | Pass |
+| 129 | Invalid | Low Stock | Remove "low" from flour, start, pick 6 | No crash | Crash: KeyError 'low' | Fail |
